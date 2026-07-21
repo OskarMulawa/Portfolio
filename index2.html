@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oskar // Portfolio</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #090d16;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  section {
+    padding: 80px 8vw;
+    position: relative;
+    z-index: 2;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8vw;
+    background-color: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .navigation-links {
+    display: flex;
+    gap: 32px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+  }
+
+  .navigation-links a {
+    text-decoration: none;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+  }
+
+  .navigation-links a:hover {
+    color: #f1f5f9;
+  }
+
+  .hero-section {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 800px;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    color: #10b981;
+    margin-bottom: 20px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+  }
+
+  .hero-section h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .hero-section h1 span {
+    color: #10b981;
+  }
+
+  .hero-role {
+    font-size: 20px;
+    color: #cbd5e1;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero-subtitle {
+    color: #94a3b8;
+    font-size: 17px;
+    max-width: 620px;
+  }
+
+  .section-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: #10b981;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+  }
+
+  .about-grid p {
+    color: #94a3b8;
+    font-size: 16.5px;
+    margin-bottom: 20px;
+  }
+
+  .about-grid strong {
+    color: #f1f5f9;
+    font-weight: 600;
+  }
+
+  .statistic-card {
+    background-color: #0d1322;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    color: #64748b;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .stat-value {
+    color: #f1f5f9;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-category-card {
+    background-color: #0d1322;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 28px;
+  }
+
+  .skill-category-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #f1f5f9;
+  }
+
+  .skills-list {
+    list-style: none;
+  }
+
+  .skills-list li {
+    color: #94a3b8;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skills-list li::before {
+    content: "•";
+    color: #10b981;
+    font-weight: bold;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: #0d1322;
+    border-radius: 10px;
+    padding: 28px;
+    transition: all 0.2s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  .project-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #f1f5f9;
+  }
+
+  .project-card p {
+    color: #94a3b8;
+    font-size: 14.5px;
+    margin-bottom: 24px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-tags span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background-color: rgba(16, 185, 129, 0.08);
+    color: #10b981;
+  }
+
+  .contact-card {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: #0d1322;
+    border-radius: 10px;
+    padding: 36px;
+    max-width: 580px;
+  }
+
+  .contact-line {
+    font-size: 15px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+  }
+
+  .contact-line b {
+    color: #f1f5f9;
+  }
+
+  .contact-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    background-color: #10b981;
+    color: #090d16;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: opacity 0.15s ease;
+  }
+
+  .contact-button:hover {
+    opacity: 0.9;
+  }
+
+  footer {
+    padding: 32px 8vw;
+    text-align: center;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  @media (max-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    section {
+      padding: 60px 24px;
+    }
+    nav {
+      padding: 16px 24px;
+    }
+    .hero-section h1 {
+      font-size: 38px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="navigation-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="hero-status">
+      <div class="status-dot"></div>
+      <span>Learning & Building</span>
+    </div>
+    <h1>Hi, I'm <span>Oskar</span></h1>
+    <p class="hero-role">Aspiring Security Analyst & Data Analyst</p>
+    <p class="hero-subtitle">I study how digital systems work, where they fail, and how to analyze the data they leave behind. Currently focusing on cybersecurity fundamentals, networking, and data analysis in Python.</p>
+  </section>
+
+  <section id="about">
+    <p class="section-eyebrow">01 / ABOUT ME</p>
+    <h2>Background</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm <strong>Oskar</strong>, 17 years old, focusing on the intersection of <strong>cybersecurity</strong> and <strong>data analysis</strong>. I spend my time practicing defensive security concepts, analyzing network traffic, and working with Python to manipulate and understand datasets.</p>
+        <p>This site serves as a log of my learning path, showcasing small projects, practical labs, and write-ups of things I build along the way.</p>
+      </div>
+      <div>
+        <div class="statistic-card">
+          <div class="stat-label">FOCUS AREAS</div>
+          <div class="stat-value">Network Security & Data Analysis</div>
+        </div>
+        <div class="statistic-card">
+          <div class="stat-label">PRIMARY TOOLING</div>
+          <div class="stat-value">Linux, Python, SQL, Wireshark</div>
+        </div>
+        <div class="statistic-card">
+          <div class="stat-label">INTERESTS</div>
+          <div class="stat-value">CTF Challenges, Log Analysis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-eyebrow">02 / SKILLS & TOOLS</p>
+    <h2>Technical Knowledge</h2>
+    
+    <div class="skills-grid">
+      <div class="skill-category-card">
+        <h3>Cybersecurity & Networking</h3>
+        <ul class="skills-list">
+          <li>Networking Fundamentals (TCP/IP, DNS, OSI)</li>
+          <li>Linux System Administration & Bash</li>
+          <li>Packet Analysis using Wireshark</li>
+          <li>Basic Vulnerability Assessment</li>
+          <li>TryHackMe & Defensive Labs</li>
+        </ul>
+      </div>
+
+      <div class="skill-category-card">
+        <h3>Data Analysis & Programming</h3>
+        <ul class="skills-list">
+          <li>Python (Data processing & scripting)</li>
+          <li>Pandas & NumPy for data manipulation</li>
+          <li>SQL (Querying & basic data cleaning)</li>
+          <li>Excel / Google Sheets analysis</li>
+          <li>Git & GitHub basics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-eyebrow">03 / PROJECTS</p>
+    <h2>Recent Work</h2>
+    <div class="projects-grid">
+      
+      <div class="project-card">
+        <h3>Log Parser Script</h3>
+        <p>A Python script designed to parse web server logs, flag anomalous IP addresses, and export a summary report.</p>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Security</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Data Analysis Pipeline</h3>
+        <p>Exploratory data analysis on public datasets using Pandas, focusing on cleaning missing data and generating summaries.</p>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Pandas</span>
+          <span>SQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3></h3>
+        <p>Under Construction</p>
+        <div class="project-tags">
+          <span>Linux</span>
+          <span>Networking</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-eyebrow">04 / CONTACT</p>
+    <h2>Get In Touch</h2>
+    <div class="contact-card">
+      <div class="contact-line"><b>Email:</b> saki.code@proton.me</div>
+      <div class="contact-line"><b>GitHub:</b> github.com/OskarMulawa</div>
+      <a href="mailto:saki.code@proton.me" class="contact-button">Send Message</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Oskar. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
